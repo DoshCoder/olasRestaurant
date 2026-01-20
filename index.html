@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OlasBite - Nigerian Food Ordering & Recipes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-utensils logo-icon"></i>
+                <h1>OlasBite</h1>
+            </a>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" data-section="home">Home</a></li>
+                <li><a href="#" data-section="order">Order Food</a></li>
+                <li><a href="#" data-section="recipes">Recipe Finder</a></li>
+                <li><a href="#" data-section="meal-plan">Meal Planner</a></li>
+                <li><a href="#" data-section="orders">My Orders</a></li>
+                <li><a href="#" data-section="nutrition">Nutrition</a></li>
+            </ul>
+            
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+        <div class="nigerian-flag"></div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>Quick Actions</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" data-section="home"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#" data-section="order"><i class="fas fa-hamburger"></i> Order Food</a></li>
+                <li><a href="#" data-section="recipes"><i class="fas fa-search"></i> Recipe Finder</a></li>
+                <li><a href="#" data-section="meal-plan"><i class="fas fa-calendar-alt"></i> Meal Planner</a></li>
+                <li><a href="#" data-section="orders"><i class="fas fa-clipboard-list"></i> My Orders</a></li>
+                <li><a href="#" data-section="shopping"><i class="fas fa-shopping-basket"></i> Shopping List</a></li>
+                <li><a href="#" data-section="nutrition"><i class="fas fa-apple-alt"></i> Nutrition Info</a></li>
+                <li><a href="#" data-section="favorites"><i class="fas fa-heart"></i> Favorites</a></li>
+            </ul>
+            
+            <div class="nigerian-flag" style="margin: 30px 0 10px;"></div>
+            
+            <div style="margin-top: 30px; padding: 15px; background-color: var(--nigerian-green-light); border-radius: var(--border-radius);">
+                <h4 style="color: var(--nigerian-green); margin-bottom: 10px;">Today's Special</h4>
+                <p style="font-size: 0.9rem;">Jollof Rice with Chicken & Plantain - ₦2,500</p>
+                <button class="add-to-cart" style="width: 100%; margin-top: 10px; justify-content: center;" data-id="1">
+                    <i class="fas fa-plus"></i> Order Now
+                </button>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Home/Dashboard Section -->
+            <section class="section active" id="home-section">
+                <div class="section-header">
+                    <h2>Welcome to <span>NaijaBite</span></h2>
+                    <p>Order authentic Nigerian meals or find recipes to cook at home</p>
+                </div>
+                
+                <div class="pattern-bg" style="padding: 20px; border-radius: var(--border-radius); margin-bottom: 25px;">
+                    <h3 style="color: var(--dark); margin-bottom: 15px;">Today's Featured Nigerian Meals</h3>
+                    <div class="food-grid">
+                        <!-- Featured items will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div style="background-color: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                        <h3 style="color: var(--dark); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-fire" style="color: var(--primary);"></i> Popular Recipes
+                        </h3>
+                        <ul id="popular-recipes" style="list-style: none;">
+                            <!-- Popular recipes will be populated by JavaScript -->
+                        </ul>
+                    </div>
+                    
+                    <div style="background-color: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                        <h3 style="color: var(--dark); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-shipping-fast" style="color: var(--accent);"></i> Recent Orders
+                        </h3>
+                        <ul id="recent-orders" style="list-style: none;">
+                            <!-- Recent orders will be populated by JavaScript -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Order Food Section -->
+            <section class="section" id="order-section">
+                <div class="section-header">
+                    <h2>Order <span>Nigerian Meals</span></h2>
+                    <p>Delicious meals delivered to your doorstep</p>
+                </div>
+                
+                <div class="food-grid" id="food-menu">
+                    <!-- Food items will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Recipe Finder Section -->
+            <section class="section" id="recipes-section">
+                <div class="section-header">
+                    <h2>Recipe <span>Finder</span></h2>
+                    <p>Search recipes by ingredients, meal type, or cuisine</p>
+                </div>
+                
+                <div class="recipe-search">
+                    <input type="text" id="recipeSearch" placeholder="Search for recipes (e.g., 'jollof rice', 'chicken', 'plantain')">
+                    <button id="searchRecipes">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                
+                <div class="filter-options">
+                    <div class="filter-group">
+                        <label for="mealType">Meal Type</label>
+                        <select id="mealType">
+                            <option value="">Any</option>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="snack">Snack</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="cuisine">Cuisine</label>
+                        <select id="cuisine">
+                            <option value="">Any</option>
+                            <option value="nigerian">Nigerian</option>
+                            <option value="african">African</option>
+                            <option value="international">International</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="cookingTime">Max Cooking Time</label>
+                        <select id="cookingTime">
+                            <option value="">Any</option>
+                            <option value="30">30 mins or less</option>
+                            <option value="60">1 hour or less</option>
+                            <option value="120">2 hours or less</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="recipes-grid" id="recipes-container">
+                    <!-- Recipes will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Meal Planner Section -->
+            <section class="section" id="meal-plan-section">
+                <div class="section-header">
+                    <h2>Meal <span>Planner</span></h2>
+                    <p>Plan your meals for the week</p>
+                </div>
+                
+                <div id="meal-plan-calendar">
+                    <!-- Meal planner will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- My Orders Section -->
+            <section class="section" id="orders-section">
+                <div class="section-header">
+                    <h2>My <span>Orders</span></h2>
+                    <p>Track your food orders</p>
+                </div>
+                
+                <div class="orders-list" id="orders-list">
+                    <!-- Orders will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Shopping List Section -->
+            <section class="section" id="shopping-section">
+                <div class="section-header">
+                    <h2>Shopping <span>List</span></h2>
+                    <p>Ingredients you need to buy</p>
+                </div>
+                
+                <div class="shopping-list">
+                    <h3>My Shopping List</h3>
+                    <ul id="shopping-list-items">
+                        <!-- Shopping list items will be populated by JavaScript -->
+                    </ul>
+                    
+                    <button class="print-btn" id="printShoppingList">
+                        <i class="fas fa-print"></i> Print Shopping List
+                    </button>
+                </div>
+            </section>
+
+            <!-- Nutrition Info Section -->
+            <section class="section" id="nutrition-section">
+                <div class="section-header">
+                    <h2>Nutrition <span>Information</span></h2>
+                    <p>Nutritional facts for popular Nigerian foods</p>
+                </div>
+                
+                <div class="nutrition-info" id="nutrition-info">
+                    <!-- Nutrition info will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Favorites Section -->
+            <section class="section" id="favorites-section">
+                <div class="section-header">
+                    <h2>My <span>Favorites</span></h2>
+                    <p>Your saved recipes and meals</p>
+                </div>
+                
+                <div id="favorites-container">
+                    <!-- Favorites will be populated by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Cart</h2>
+                <button class="close-modal" id="closeCart">&times;</button>
+            </div>
+            
+            <ul class="cart-items" id="cartItems">
+                <!-- Cart items will be populated by JavaScript -->
+            </ul>
+            
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₦0.00</span>
+            </div>
+            
+            <div class="cart-actions">
+                <button class="btn btn-secondary" id="clearCart">Clear Cart</button>
+                <button class="btn btn-primary" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NaijaBite</h3>
+                    <p>Your one-stop platform for ordering authentic Nigerian meals and discovering delicious recipes tailored to the Nigerian palate.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-section="order">Order Food</a></li>
+                        <li><a href="#" data-section="recipes">Recipe Finder</a></li>
+                        <li><a href="#" data-section="meal-plan">Meal Planner</a></li>
+                        <li><a href="#" data-section="nutrition">Nutrition Info</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Food Street, Lagos, Nigeria</p>
+                    <p><i class="fas fa-phone"></i> +234 801 234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@naijabite.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Payment Methods</h3>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                        <div style="padding: 5px 10px; background: white; color: var(--dark); border-radius: 5px; font-weight: 500;">Paystack</div>
+                        <div style="padding: 5px 10px; background: white; color: var(--dark); border-radius: 5px; font-weight: 500;">Flutterwave</div>
+                        <div style="padding: 5px 10px; background: white; color: var(--dark); border-radius: 5px; font-weight: 500;">Cash</div>
+                        <div style="padding: 5px 10px; background: white; color: var(--dark); border-radius: 5px; font-weight: 500;">Transfer</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 NaijaBite. All rights reserved. | Designed for the Nigerian Food Ecosystem</p>
+            </div>
+        </div>
+    </footer>
+    <script src="index.js"></script>
+</body>
+</html>
